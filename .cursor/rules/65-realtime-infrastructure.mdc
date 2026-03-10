@@ -1,0 +1,29 @@
+---
+description: Real-time infrastructure—WebSocket, Kafka, streaming
+globs: backend/api/websocket/**, backend/events/**, backend/streaming/**
+---
+
+Real-time stack:
+- WebSocket for live chat, notifications, and agent dashboards
+- Kafka (or similar) for event streaming where needed
+- Async task processing for heavy workloads
+
+WebSocket rules:
+- Use WebSocket for streaming chat messages and real-time updates.
+- Authenticate connections; associate sessions with user/agent context.
+- Support reconnection and message replay where appropriate.
+- Keep connections stateless; store persistent state in database/cache.
+
+Event streaming rules:
+- Use Kafka (or managed alternative) for cross-service events when scaling.
+- Events: new message, ticket update, escalation, agent assignment.
+- Ensure idempotent consumers and clear event schemas.
+
+Low-latency expectations:
+- Prefer streaming for AI responses (OpenAI streaming) where UX demands it.
+- Use Redis for session and presence state.
+- Design for scalable microservices; avoid blocking I/O on hot paths.
+
+Do not:
+- Use WebSocket for large payloads; prefer chunking or alternate transport.
+- Mix synchronous request-response with event streams without clear boundaries.

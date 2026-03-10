@@ -1,0 +1,32 @@
+---
+description: Twilio integration for WhatsApp, SMS, and email—omni-channel support
+globs: backend/integrations/twilio/**, backend/services/messaging/**, backend/api/routes/webhooks/**
+---
+
+Twilio stack:
+- Twilio for WhatsApp, SMS, and email (Twilio SendGrid or Twilio Email)
+- Webhook handlers for inbound messages and status callbacks
+
+Integration rules:
+- Store Twilio credentials in environment variables or secret manager; never hardcode.
+- Use dedicated services for each channel: WhatsApp, SMS, Email.
+- Normalize inbound messages into a unified conversation model for cross-channel threading.
+
+Webhook rules:
+- Validate webhook signatures (Twilio signature header) on all inbound endpoints.
+- Process webhooks asynchronously where possible to respond quickly (200) and avoid timeouts.
+- Idempotent handling for duplicate deliveries.
+- Map external IDs (e.g. MessageSid) to internal conversation/ticket IDs.
+
+Channel specifics:
+- WhatsApp: Respect Twilio WhatsApp API limits, templates for outbound; handle media (images, documents).
+- SMS: Handle delivery status callbacks; respect opt-out/STOP handling.
+- Email: Support inbound parsing and outbound via Twilio Email; link to conversations.
+
+Unified conversation:
+- Associate all channel messages with a single conversation thread.
+- Preserve channel metadata (source, timestamps) for analytics and context.
+
+Do not:
+- Expose webhook endpoints without signature validation.
+- Mix Twilio API logic with core business logic; keep integration layer isolated.

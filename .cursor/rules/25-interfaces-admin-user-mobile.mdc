@@ -1,0 +1,30 @@
+---
+description: Interfaces—Admin, User (Web), Native Mobile App
+globs: frontend/**, admin/**, mobile/**, apps/**
+---
+
+The project has three interface types:
+
+## 1. Admin Panel
+- For administrators: AI model config, knowledge base management, agent management, system monitoring, API keys.
+- Tech: Next.js, TypeScript (same stack as user web).
+- Route: `/admin` or separate subdomain (`admin.<domain>`).
+- Auth: Admin role; RBAC for sensitive operations.
+- Location: `admin/` or `frontend/app/admin/`.
+
+## 2. User Interface (Web)
+- For end customers: live chat, video calls, ticket viewing, AI chatbot.
+- Tech: Next.js, TypeScript.
+- Location: `frontend/` (main app).
+
+## 3. Mobile App (Native)
+- For customers and/or agents on iOS and Android.
+- Tech: React Native, Expo, or platform-native (Swift + Kotlin); choose per project.
+- Shares backend API with web; no separate API layer.
+- Push notifications for chat, ticket updates.
+- Location: `mobile/` at project root.
+
+Implementation rules:
+- Admin and User web can share a monorepo (Next.js) with route separation.
+- Mobile must consume the same REST/WebSocket APIs; design APIs to be mobile-friendly (pagination, lightweight payloads).
+- Enforce RBAC: Admin-only endpoints, user-scoped data, agent-scoped tickets.

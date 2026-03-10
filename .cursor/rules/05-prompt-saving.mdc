@@ -1,0 +1,17 @@
+---
+description: Save every user prompt for this project
+alwaysApply: true
+---
+
+Prompt saving:
+- Save every prompt the user sends to `prompts/prompt-history.md` in the project root.
+- Append each prompt with:
+  - Timestamp (ISO8601)
+  - The full user message (truncate only if > 10k chars)
+  - A separator (e.g. `---`) between entries
+- Use a clear markdown format, e.g.:
+
+  **YYYY-MM-DD HH:MM**  
+  > [prompt text]
+
+- Do not save prompts containing secrets, passwords, or API keys.

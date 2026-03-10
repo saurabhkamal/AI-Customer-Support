@@ -1,0 +1,35 @@
+---
+description: External integrations—CRM, Zendesk, Jira, Slack, etc.
+globs: backend/integrations/**, backend/services/external/**
+---
+
+Integration stack:
+- CRM: Salesforce, HubSpot
+- Help desk: Zendesk
+- Collaboration: Slack, Teams
+- Project/ticketing: Jira
+- Payments, ERP as needed
+
+Integration rules:
+- Each integration lives in a dedicated module under integrations/.
+- Use adapter/wrapper pattern; keep core logic independent of external APIs.
+- Store API keys and secrets in environment or secret manager.
+- Support configurable enable/disable per tenant or environment.
+
+Common patterns:
+- Sync tickets/conversations bidirectionally where required.
+- Map external IDs to internal IDs; preserve references for traceability.
+- Handle webhooks for real-time updates; validate signatures.
+- Implement retries, backoff, and circuit breakers for external calls.
+
+Slack/Teams:
+- Support notifications, ticket creation, and agent-assist flows.
+- Respect rate limits and permission scopes.
+
+CRM:
+- Customer context lookup; sync account and contact data.
+- Use for personalization and ticket routing.
+
+Do not:
+- Tightly couple business logic to a single integration.
+- Expose integration-specific errors to end users; abstract with stable error codes.

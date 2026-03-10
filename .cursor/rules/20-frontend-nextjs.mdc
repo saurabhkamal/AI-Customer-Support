@@ -1,0 +1,46 @@
+---
+description: Next.js rules for User UI and Admin Panel
+globs: frontend/**, admin/**, src/**, app/**, components/**, pages/**, lib/**, hooks/**
+---
+
+Frontend stack:
+- Next.js (App Router preferred) for User UI and Admin Panel
+- TypeScript for all frontend logic
+- User UI: live chat, video, ticket viewing, chatbot
+- Admin Panel: KB management, agent config, monitoring (see 25-interfaces-admin-user-mobile.mdc)
+- API integration with backend; WebSocket for real-time chat and notifications
+
+Frontend rules:
+- Prefer TypeScript for all frontend logic.
+- Keep components small, reusable, and focused.
+- Keep presentation separate from business/data-fetching logic.
+- Use hooks, services, or server actions appropriately based on project style.
+- Handle loading, error, and empty states explicitly.
+- Preserve design consistency and naming consistency.
+
+Preferred frontend structure:
+- frontend/app/
+- frontend/components/
+- frontend/features/
+- frontend/hooks/
+- frontend/lib/
+- frontend/services/
+- frontend/types/
+- frontend/tests/
+
+UI/UX rules:
+- Use accessible markup and semantic HTML.
+- Prefer reusable design system components.
+- Avoid oversized page components.
+- Avoid embedding complex API logic directly inside visual components unless already established by the repo.
+
+State/data rules:
+- Keep API clients centralized.
+- Normalize repeated API access patterns.
+- Handle auth state carefully.
+- Validate critical inputs on both client and server.
+
+Do not:
+- Mix many responsibilities into one component.
+- Hardcode API URLs in components.
+- Duplicate UI patterns that should be shared.

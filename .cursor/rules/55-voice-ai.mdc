@@ -1,0 +1,31 @@
+---
+description: Voice AI rules—speech-to-text, text-to-speech, OpenAI
+globs: backend/services/voice/**, backend/integrations/openai/**, ai/voice/**
+---
+
+Voice AI stack:
+- OpenAI Whisper for speech-to-text
+- OpenAI TTS for text-to-speech
+- Streaming where supported for low-latency responses
+
+Voice AI rules:
+- Use OpenAI API for speech-to-text (Whisper) and text-to-speech.
+- Store audio securely; do not log raw audio or transcripts containing PII without masking.
+- Support real-time transcription for live call assistance and call summarization.
+- Implement voice bot logic for FAQs; fallback to human escalation when needed.
+
+Features to support:
+- Speech-to-text live transcription
+- AI voice agent responses
+- Call recording (storage, retention per policy)
+- Voice tone analysis (via OpenAI or other models)
+- Voice call summarization
+
+Integration rules:
+- Wrap OpenAI voice calls in a dedicated service layer.
+- Handle rate limits and retries; support streaming for TTS where applicable.
+- Validate audio format and size before processing.
+
+Do not:
+- Stream or store raw audio without encryption and access controls.
+- Rely on voice output for critical security decisions without confirmation.

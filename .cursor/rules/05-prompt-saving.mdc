@@ -3,8 +3,8 @@ description: Save every user prompt for this project
 alwaysApply: true
 ---
 
-Prompt saving:
-- Save every prompt the user sends to `prompts/prompt-history.md` in the project root.
+Prompt saving (mandatory—perform as first action when handling any user message):
+- Append every user prompt to `prompts/prompt-history.md` before responding.
 - Append each prompt with:
   - Timestamp (ISO8601)
   - The full user message (truncate only if > 10k chars)

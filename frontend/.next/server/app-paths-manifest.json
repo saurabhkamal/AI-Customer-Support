@@ -1,0 +1,7 @@
+{
+  "/admin/support/chat/page": "app/admin/support/chat/page.js",
+  "/admin/settings/page": "app/admin/settings/page.js",
+  "/admin/analytics/page": "app/admin/analytics/page.js",
+  "/admin/support/tickets/page": "app/admin/support/tickets/page.js",
+  "/admin/knowledge/page": "app/admin/knowledge/page.js"
+}
